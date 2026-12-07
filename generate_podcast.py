@@ -35,7 +35,7 @@ def maak_briefing(artikelen):
     )
     r = requests.post(
         "https://generativelanguage.googleapis.com/v1beta/models/"
-        "gemini-2.0-flash:generateContent",
+        "gemini-3.5-flash:generateContent",
         headers={"x-goog-api-key": GEMINI_KEY},
         json={"contents": [{"parts": [{"text": prompt}]}]},
         timeout=180,
