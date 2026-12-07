@@ -48,6 +48,7 @@ def maak_audio(tekst, pad):
     asyncio.run(edge_tts.Communicate(tekst, STEM).save(pad))
 
 def rss_feed(pad, audio_url, lengte_bytes):
+    os.makedirs(os.path.dirname(pad), exist_ok=True)
     vandaag = datetime.date.today().isoformat()
     xml = f"""<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel>
@@ -56,7 +57,7 @@ def rss_feed(pad, audio_url, lengte_bytes):
 <description>Dagelijkse nieuwsbriefing, automatisch gegenereerd</description>
 <item>
   <title>Nieuwsbriefing {vandaag}</title>
-  <pubDate>{datetime.datetime.utcnow().strftime('%a, %d %b %Y 06:00:00 GMT')}</pubDate>
+  <pubDate>{datetime.datetime.now(datetime.timezone.utc).strftime('%a, %d %b %Y 06:00:00 GMT')}</pubDate>
   <enclosure url="{audio_url}" type="audio/mpeg" length="{lengte_bytes}"/>
   <guid>{audio_url}</guid>
 </item>
