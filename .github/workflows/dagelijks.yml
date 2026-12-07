@@ -1,0 +1,24 @@
+name: Dagelijkse nieuws-podcast
+on:
+  schedule:
+    - cron: "0 6 * * *"   # 06:00 UTC = 07:00 Nederlandse tijd
+  workflow_dispatch:       # handmatig testen
+jobs:
+  maak-aflevering:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - run: python generate_podcast.py
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - run: |
+          git config user.name "podcast-bot"
+          git config user.email "bot@example.com"
+          git add docs/
+          git commit -m "Aflevering van vandaag" || echo "niets nieuw"
+          git push
