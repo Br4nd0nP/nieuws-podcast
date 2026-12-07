@@ -1,12 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0"><channel>
-<title>Nieuwsbriefing Brandon</title>
-<link>https://Br4nd0nP.github.io/nieuws-podcast/feed.xml</link>
-<description>Dagelijkse nieuwsbriefing, automatisch gegenereerd</description>
-<item>
-  <title>Nieuwsbriefing 2026-12-07</title>
-  <pubDate>Mon, 07 Dec 2026 06:00:00 GMT</pubDate>
-  <enclosure url="https://Br4nd0nP.github.io/nieuws-podcast/aflevering.mp3" type="audio/mpeg" length="3737088"/>
-  <guid>https://Br4nd0nP.github.io/nieuws-podcast/aflevering.mp3</guid>
-</item>
-</channel></rss>
+<rss version="2.0">
+<channel>
+    <title>Nieuwsbriefing Brandon</title>
+    <link>https://Br4nd0nP.github.io/nieuws-podcast/feed.xml</link>
+    <description>Dagelijkse Nederlandse nieuwsbriefing</description>
+    <language>nl-NL</language>
+    <lastBuildDate>Mon, 07 Dec 2026 21:35:59 +0000</lastBuildDate>
+    
+        <item>
+            <title>Nieuwsbriefing 2026-12-07</title>
+            <pubDate>Mon, 07 Dec 2026 21:35:59 +0000</pubDate>
+            <guid isPermaLink="false">nieuwsbriefing-2026-12-07</guid>
+            <enclosure
+                url="https://Br4nd0nP.github.io/nieuws-podcast/audio/2026-12-07.mp3"
+                type="audio/mpeg"
+                length="3809088"/>
+        </item>
+        
+</channel>
+</rss>
