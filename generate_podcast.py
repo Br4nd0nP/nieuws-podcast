@@ -2,7 +2,7 @@ import os, re, json, datetime, requests, feedparser, asyncio, edge_tts
 
 GEMINI_KEY = os.environ["GEMINI_API_KEY"]
 STEM       = "nl-NL-ColetteNeural"   # of "nl-NL-MaartenNeural"
-FEED_URL   = "https://jouwgebruikersnaam.github.io/nieuws-podcast/feed.xml"
+FEED_URL   = "https://Br4nd0nP.github.io/nieuws-podcast/feed.xml"
 
 BRONNEN = [
     ("NOS", "https://feeds.nos.nl/nosnieuwsalgemeen"),
