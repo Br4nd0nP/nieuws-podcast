@@ -91,21 +91,70 @@ def maak_briefing(artikelen):
         + tekst
     )
 
-    r = requests.post(
+    url = (
         "https://generativelanguage.googleapis.com/v1beta/models/"
-        "gemini-3.5-flash:generateContent",
-        headers={"x-goog-api-key": GEMINI_KEY},
-        json={
-            "contents": [
-                {"parts": [{"text": prompt}]}
-            ]
-        },
-        timeout=180
+        "gemini-3.5-flash:generateContent"
     )
 
-    r.raise_for_status()
+    payload = {
+        "contents": [
+            {"parts": [{"text": prompt}]}
+        ]
+    }
 
-    return r.json()["candidates"][0]["content"]["parts"][0]["text"]
+    # Tijdelijke netwerkproblemen of Gemini-storingen automatisch opvangen.
+    max_pogingen = 3
+    wachttijden = [10, 20]
+
+    for poging in range(1, max_pogingen + 1):
+        try:
+            print(f"Gemini-aanroep: poging {poging}/{max_pogingen}...")
+
+            r = requests.post(
+                url,
+                headers={"x-goog-api-key": GEMINI_KEY},
+                json=payload,
+                timeout=(15, 240)
+            )
+
+            # Ook tijdelijke serverfouten en rate limits opnieuw proberen.
+            if r.status_code == 429 or r.status_code >= 500:
+                r.raise_for_status()
+
+            r.raise_for_status()
+
+            data = r.json()
+            return data["candidates"][0]["content"]["parts"][0]["text"]
+
+        except (requests.Timeout, requests.ConnectionError) as fout:
+            print(f"Gemini tijdelijk niet bereikbaar: {fout}")
+
+            if poging == max_pogingen:
+                raise RuntimeError(
+                    f"Gemini reageerde niet na {max_pogingen} pogingen."
+                ) from fout
+
+        except requests.HTTPError as fout:
+            status = fout.response.status_code if fout.response is not None else None
+
+            if status != 429 and (status is None or status < 500):
+                raise RuntimeError(
+                    f"Gemini gaf een HTTP-fout ({status}): {fout}"
+                ) from fout
+
+            print(f"Tijdelijke Gemini HTTP-fout ({status}): {fout}")
+
+            if poging == max_pogingen:
+                raise RuntimeError(
+                    f"Gemini bleef een tijdelijke HTTP-fout geven "
+                    f"na {max_pogingen} pogingen."
+                ) from fout
+
+        if poging < max_pogingen:
+            wachttijd = wachttijden[poging - 1]
+            print(f"Opnieuw proberen over {wachttijd} seconden...")
+            import time
+            time.sleep(wachttijd)
 
 
 # --------------------------------------------------
