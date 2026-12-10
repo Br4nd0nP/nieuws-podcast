@@ -5,8 +5,18 @@
     <link>https://Br4nd0nP.github.io/nieuws-podcast/feed.xml</link>
     <description>Dagelijkse Nederlandse nieuwsbriefing</description>
     <language>nl-NL</language>
-    <lastBuildDate>Wed, 09 Dec 2026 19:45:21 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 08:27:00 +0000</lastBuildDate>
     
+        <item>
+            <title>Nieuwsbriefing 2026-12-10</title>
+            <pubDate>Thu, 10 Dec 2026 08:27:00 +0000</pubDate>
+            <guid isPermaLink="false">nieuwsbriefing-2026-12-10</guid>
+            <enclosure
+                url="https://Br4nd0nP.github.io/nieuws-podcast/audio/2026-12-10.mp3"
+                type="audio/mpeg"
+                length="4766544"/>
+        </item>
+        
         <item>
             <title>Nieuwsbriefing 2026-12-09</title>
             <pubDate>Wed, 09 Dec 2026 19:45:21 +0000</pubDate>
@@ -25,16 +35,6 @@
                 url="https://Br4nd0nP.github.io/nieuws-podcast/audio/2026-12-08.mp3"
                 type="audio/mpeg"
                 length="4535424"/>
-        </item>
-        
-        <item>
-            <title>Nieuwsbriefing 2026-12-07</title>
-            <pubDate>Mon, 07 Dec 2026 21:35:59 +0000</pubDate>
-            <guid isPermaLink="false">nieuwsbriefing-2026-12-07</guid>
-            <enclosure
-                url="https://Br4nd0nP.github.io/nieuws-podcast/audio/2026-12-07.mp3"
-                type="audio/mpeg"
-                length="3809088"/>
         </item>
         
 </channel>
