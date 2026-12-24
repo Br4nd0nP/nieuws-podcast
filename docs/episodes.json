@@ -1,5 +1,14 @@
 [
   {
+    "date": "2026-12-24",
+    "title": "Nieuwsbriefing 2026-12-24",
+    "guid": "nieuwsbriefing-2026-12-24",
+    "audio": "2026-12-24.mp3",
+    "audio_url": "https://Br4nd0nP.github.io/nieuws-podcast/audio/2026-12-24.mp3",
+    "length": 4212288,
+    "pub_date": "Thu, 24 Dec 2026 13:02:49 +0000"
+  },
+  {
     "date": "2026-12-19",
     "title": "Nieuwsbriefing 2026-12-19",
     "guid": "nieuwsbriefing-2026-12-19",
@@ -16,14 +25,5 @@
     "audio_url": "https://Br4nd0nP.github.io/nieuws-podcast/audio/2026-12-18.mp3",
     "length": 4597632,
     "pub_date": "Fri, 18 Dec 2026 11:50:19 +0000"
-  },
-  {
-    "date": "2026-12-17",
-    "title": "Nieuwsbriefing 2026-12-17",
-    "guid": "nieuwsbriefing-2026-12-17",
-    "audio": "2026-12-17.mp3",
-    "audio_url": "https://Br4nd0nP.github.io/nieuws-podcast/audio/2026-12-17.mp3",
-    "length": 3918096,
-    "pub_date": "Thu, 17 Dec 2026 12:08:26 +0000"
   }
 ]
